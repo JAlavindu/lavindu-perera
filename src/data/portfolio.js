@@ -21,6 +21,7 @@ export const profile = {
   github: "https://github.com/JAlavindu",
   linkedin: "https://www.linkedin.com/in/lavindu-perera/",
   resumeUrl: "/Lavindu Perera resume.pdf",
+  availability: "Open to opportunities",
   summary: [
     "A curious and consistent learner with the courage to turn science into solutions. Grounded in physics and driven by technology, I'm a full-stack software engineer who believes innovation should serve a purpose beyond itself: the betterment of humanity.",
     "I approach problems with an analytical mind and an entrepreneurial spirit. Whether leading a team, organizing a community event, or building something new, I bring initiative, resilience, and a genuine drive to create technology that matters.",
@@ -319,3 +320,32 @@ export const navLinks = [
 
 export const scrollToSection = (id) =>
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+// Headline numbers shown under the hero. `suffix` is rendered after the
+// animated number (e.g. "300" + "+").
+export const metrics = [
+  { value: 22, suffix: "", label: "Admin reports shipped" },
+  { value: 300, suffix: "+", label: "Hackathon teams hosted" },
+  { value: 150, suffix: "+", label: "Workshop participants" },
+  { value: projects.length, suffix: "", label: "Projects built" },
+];
+
+// Skills shown in the About marquee, in display order.
+export const highlightedTech = [
+  "Java",
+  "Spring Boot",
+  "Angular",
+  "React",
+  "TypeScript",
+  "Next.js",
+  "MySQL",
+  "PostgreSQL",
+  "Docker",
+  "Kubernetes",
+  "Jenkins",
+  "Python",
+  "FastAPI",
+  "PyTorch",
+  "Redis",
+  "Tailwind CSS",
+];
