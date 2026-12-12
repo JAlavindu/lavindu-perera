@@ -1,5 +1,4 @@
 import React from "react";
-import { toast } from "sonner";
 import {
   ArrowUp,
   Copy,
@@ -22,6 +21,7 @@ import {
 import { navLinks, profile, projects } from "@/data/portfolio";
 import { scrollToSection, scrollToTop } from "@/lib/scroll";
 import { useOpenProject } from "@/lib/projectDrawer";
+import { copyEmail, downloadCv, openExternal } from "@/lib/actions";
 
 // The ⌘K palette itself. Loaded lazily by CommandMenu on first open.
 function CommandPalette({ open, onOpenChange }) {
@@ -32,27 +32,6 @@ function CommandPalette({ open, onOpenChange }) {
     onOpenChange(false);
     action();
   };
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      toast.success("Email copied", { description: profile.email });
-    } catch {
-      toast.error("Couldn't copy", { description: profile.email });
-    }
-  };
-
-  const downloadCv = () => {
-    const link = document.createElement("a");
-    link.href = profile.resumeUrl;
-    link.download = "Lavindu_Perera_resume.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const openExternal = (url) =>
-    window.open(url, "_blank", "noopener,noreferrer");
 
   return (
     <CommandDialog

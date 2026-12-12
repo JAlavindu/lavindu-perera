@@ -8,6 +8,7 @@ import Projects from "./components/Projects";
 import Leadership from "./components/Leadership";
 import Education from "./components/Education";
 import ContactMe from "./components/ContactMe";
+import Footer from "./components/Footer";
 import BackToTop from "./components/BackToTop";
 import SmoothScroll from "./components/SmoothScroll";
 import ProjectDrawerProvider from "./components/ProjectDrawerProvider";
@@ -32,6 +33,7 @@ function App() {
               <Education />
               <ContactMe />
             </main>
+            <Footer />
 
             <BackToTop />
             <Toaster />

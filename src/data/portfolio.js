@@ -313,6 +313,10 @@ export const leadership = [
     role: "Chairperson",
     org: "IEEE Computer Society, University of Sri Jayewardenepura",
     period: "2024 – Present",
+    stats: [
+      { value: 150, suffix: "+", label: "BeautyOfCloud teams" },
+      { value: 150, suffix: "+", label: "AlgoAce participants" },
+    ],
     points: [
       "Founded BeautyOfCloud 1.0, the first student-led cloud hackathon at USJ, with 150+ teams.",
       "Launched AlgoAce, an algorithms workshop series with 150+ participants.",
@@ -322,6 +326,7 @@ export const leadership = [
     role: "Project Chair, J'puraXtreme 1.0",
     org: "IEEE Student Branch, USJ",
     period: "May 2023 – Sep 2024",
+    stats: [{ value: 300, suffix: "+", label: "Teams in round one" }],
     points: [
       "Led USJ's first inter-university hackathon, drawing 300+ teams to the opening round.",
     ],

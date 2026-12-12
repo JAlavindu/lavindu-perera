@@ -1,6 +1,5 @@
 import React from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { toast } from "sonner";
 import {
   ArrowRight,
   Atom,
@@ -26,6 +25,7 @@ import {
   skills,
 } from "@/data/portfolio";
 import { scrollToSection } from "@/lib/scroll";
+import { downloadCv } from "@/lib/actions";
 
 // One bento tile: card styling plus a staggered fade-in.
 function Tile({ isInView, delay = 0, className, children }) {
@@ -120,18 +120,6 @@ function AboutMe() {
   const job = experience[0];
   const community = leadership[0];
   const totalSkills = skills.reduce((n, g) => n + g.items.length, 0);
-
-  const downloadCv = () => {
-    const link = document.createElement("a");
-    link.href = profile.resumeUrl;
-    link.download = "Lavindu_Perera_resume.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    toast.success("CV Downloaded Successfully!", {
-      description: "Your download has been completed.",
-    });
-  };
 
   return (
     <section

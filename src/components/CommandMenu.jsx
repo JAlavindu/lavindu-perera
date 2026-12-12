@@ -1,13 +1,10 @@
 import React, { Suspense, lazy, useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { OPEN_PALETTE_EVENT, PALETTE_SHORTCUT } from "@/lib/actions";
 
 const loadPalette = () => import("./CommandPalette");
 const CommandPalette = lazy(loadPalette);
-
-const isMac =
-  typeof navigator !== "undefined" &&
-  /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 // The ⌘K / Ctrl+K trigger: a nav button plus the global keyboard shortcut.
 // The palette (cmdk) is downloaded the first time it's opened.
@@ -28,8 +25,16 @@ function CommandMenu() {
         setOpen((o) => !o);
       }
     };
+    const onOpenRequest = () => {
+      setMounted(true);
+      setOpen(true);
+    };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener(OPEN_PALETTE_EVENT, onOpenRequest);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener(OPEN_PALETTE_EVENT, onOpenRequest);
+    };
   }, []);
 
   return (
@@ -46,7 +51,7 @@ function CommandMenu() {
         <Search className="h-3.5 w-3.5" aria-hidden="true" />
         Search
         <kbd className="pointer-events-none rounded border border-border bg-muted px-1.5 font-mono text-[10px]">
-          {isMac ? "⌘K" : "Ctrl K"}
+          {PALETTE_SHORTCUT}
         </kbd>
       </Button>
 
