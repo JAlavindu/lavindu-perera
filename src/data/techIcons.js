@@ -25,6 +25,8 @@ import {
   SiJenkins,
   SiKubernetes,
   SiLinux,
+  SiGit,
+  SiNetlify,
   SiMongodb,
   SiMysql,
   SiNextdotjs,
@@ -106,6 +108,8 @@ export const techIcons = {
   AWS: { Icon: FaAws, color: "#FF9900" },
   GCP: { Icon: SiGooglecloud, color: "#4285F4" },
   Linux: { Icon: SiLinux, color: "#FCC624" },
+  Git: { Icon: SiGit, color: "#F05032" },
+  Netlify: { Icon: SiNetlify, color: "#00C7B7" },
 
   PyTorch: { Icon: SiPytorch, color: "#EE4C2C" },
   TensorFlow: { Icon: SiTensorflow, color: "#FF6F00" },

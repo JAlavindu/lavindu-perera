@@ -23,7 +23,7 @@ export const profile = {
   resumeUrl: "/Lavindu Perera resume.pdf",
   availability: "Open to opportunities",
   summary: [
-    "A curious and consistent learner with the courage to turn science into solutions. Grounded in physics and driven by technology, I'm a full-stack software engineer who believes innovation should serve a purpose beyond itself: the betterment of humanity.",
+    "A curious and consistent learner with the courage to turn science into solutions. Grounded in physics and driven by technology, I'm an engineering enthusiast who believes innovation should serve a purpose beyond itself: the betterment of humanity.",
     "I approach problems with an analytical mind and an entrepreneurial spirit. Whether leading a team, organizing a community event, or building something new, I bring initiative, resilience, and a genuine drive to create technology that matters.",
   ],
 };
@@ -57,16 +57,18 @@ export const skills = [
   {
     group: "DevOps & Cloud",
     items: [
+      "Linux",
+      "Git",
       "Docker",
-      "Kubernetes",
       "Jenkins",
-      "GitHub Actions",
       "Bitbucket Pipelines",
+      "GitHub Actions",
+      "Kubernetes",
       "Terraform",
       "Ansible",
+      "Netlify",
       "AWS",
       "GCP",
-      "Linux",
     ],
   },
   {
@@ -346,12 +348,15 @@ export const achievements = [
     title: "Outstanding Volunteer",
     detail: "IEEE Region 10 (Asia-Pacific)",
   },
-  { title: "2nd Place", detail: "IdeaForge, University of Kelaniya" },
   {
-    title: "Top 10",
-    detail: "IEEE INSL Colombo District (IEEE Young Professionals)",
+    title: "1st Place, Netlify Track",
+    detail: "Cursor Colombo 24-Hour Buildathon",
   },
-  { title: "Top 10 Team", detail: "Agcelarator, Sri Lanka Agripreneurs Forum" },
+  {
+    title: "Best Mission Concept",
+    detail: "NASA Space Apps Challenge Colombo",
+  },
+  { title: "2nd Place", detail: "IdeaForge, University of Kelaniya" },
 ];
 
 export const education = {
