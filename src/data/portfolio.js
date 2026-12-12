@@ -130,6 +130,22 @@ export const experience = [
 export const projects = [
   {
     id: "supplypulse",
+    featured: true,
+    tags: ["Full-Stack", "AI"],
+    caseStudy: {
+      problem:
+        "Signs that a supplier is in trouble are scattered across the web, so teams often find out too late to act.",
+      role: "Team project. I built the AI scoring pipeline and the scan job queue, built most of the Next.js front end, and set up CI, tests and monitoring.",
+      architecture: [
+        "Next.js and TypeScript app on Supabase (PostgreSQL), with Stripe billing.",
+        "AI pipeline: web search, then an LLM (OpenAI/Gemini) extracts risk signals and produces a 0 to 100 score, a trend and recommendations.",
+        "Scans run from a Postgres job queue: workers claim jobs with SKIP LOCKED, retry with backoff, and are scheduled by plan tier.",
+        "Email and Slack alerts when a supplier's risk changes.",
+        "GitHub Actions CI, Vitest, Sentry, and LLM cost tracking.",
+      ],
+      // TODO(Lavindu): add measurable results (users, scans/day, latency, cost per scan...).
+      results: [],
+    },
     title: "SupplyPulse",
     team: true,
     category: "SaaS · AI",
@@ -152,6 +168,20 @@ export const projects = [
   },
   {
     id: "unisync",
+    featured: true,
+    tags: ["Full-Stack"],
+    caseStudy: {
+      problem:
+        "Students and staff juggle separate channels for tasks, announcements, events and files.",
+      role: "Team project. I built timetable scheduling and event management in the admin portal, and the event pages in the student-facing front end.",
+      architecture: [
+        "React front ends for students and for admins.",
+        "Spring Boot REST API.",
+        "PostgreSQL database.",
+      ],
+      // TODO(Lavindu): add results (e.g. who uses it, how many events/timetables).
+      results: [],
+    },
     title: "UniSync",
     team: true,
     category: "Web App",
@@ -167,6 +197,21 @@ export const projects = [
   },
   {
     id: "job-orchestrator",
+    featured: true,
+    tags: ["AI"],
+    caseStudy: {
+      problem:
+        "A FIFO job queue ignores priority, deadlines and system load, so urgent jobs can wait behind long ones.",
+      role: "Solo project. I designed and built the scheduler, the workers and the dashboard.",
+      architecture: [
+        "FastAPI scheduler service, separate from Redis-backed workers.",
+        "A Deep Q-Network (PyTorch) picks the next job using priority, deadline and system load.",
+        "DAG dependencies between jobs, and timeouts that kill stuck jobs.",
+        "Scales horizontally with Docker Compose; a Streamlit dashboard shows the cluster.",
+      ],
+      // TODO(Lavindu): add results (e.g. deadline hit-rate vs FIFO, throughput).
+      results: [],
+    },
     title: "Autonomous AI Job Orchestrator",
     team: false,
     category: "AI · Distributed",
@@ -182,6 +227,21 @@ export const projects = [
   },
   {
     id: "sign-language",
+    featured: true,
+    tags: ["AI", "IoT"],
+    caseStudy: {
+      problem:
+        "People who sign are often not understood by people who don't know ASL.",
+      role: "Solo project. I built the web app, trained the recognition model and built the sensor glove.",
+      architecture: [
+        "React and TypeScript web app reads the webcam in real time.",
+        "MediaPipe and a MobileNetV2 model (PyTorch), served by FastAPI, recognise ASL signs.",
+        "Recognised signs are built into sentences and spoken aloud.",
+        "An ESP32 glove with flex sensors and an IMU adds a second input source.",
+      ],
+      // TODO(Lavindu): add results (e.g. recognition accuracy, signs supported, latency).
+      results: [],
+    },
     title: "Sign Language to Text & Speech",
     team: false,
     category: "AI · IoT",
@@ -203,6 +263,9 @@ export const projects = [
   },
   {
     id: "freshplus",
+    featured: false,
+    tags: ["Full-Stack"],
+    caseStudy: null,
     title: "FreshPlus",
     team: false,
     category: "Web App",
@@ -215,6 +278,9 @@ export const projects = [
   },
   {
     id: "smart-gas",
+    featured: false,
+    tags: ["IoT"],
+    caseStudy: null,
     title: "Smart Gas Shutoff System",
     team: false,
     category: "IoT",
@@ -227,6 +293,9 @@ export const projects = [
   },
   {
     id: "chat-with-pdf",
+    featured: false,
+    tags: ["AI"],
+    caseStudy: null,
     title: "ChatWithPDF",
     team: false,
     category: "Web App · AI",
@@ -323,6 +392,8 @@ export const scrollToSection = (id) =>
 
 // Headline numbers shown under the hero. `suffix` is rendered after the
 // animated number (e.g. "300" + "+").
+export const projectFilters = ["All", "Full-Stack", "AI", "IoT"];
+
 export const metrics = [
   { value: 22, suffix: "", label: "Admin reports shipped" },
   { value: 300, suffix: "+", label: "Hackathon teams hosted" },

@@ -4,6 +4,11 @@
 // so adding a skill never breaks the page: add one line here to give it a logo.
 import {
   SiAngular,
+  SiArduino,
+  SiEspressif,
+  SiExpo,
+  SiMediapipe,
+  SiStripe,
   SiAnsible,
   SiBitbucket,
   SiC,
@@ -47,6 +52,7 @@ import { FaAws } from "react-icons/fa";
 import { RiOpenaiFill } from "react-icons/ri";
 import {
   Boxes,
+  KeyRound,
   Code2,
   Database,
   FileChartColumn,
@@ -112,6 +118,16 @@ export const techIcons = {
   Postman: { Icon: SiPostman, color: "#FF6C37" },
   Sentry: { Icon: SiSentry, color: "#ffffff" },
   "Agile/Scrum": { Icon: Repeat, color: "#E48E00" },
+
+  // Used in project and experience cards
+  "OAuth 2.0 / JWT": { Icon: KeyRound, color: "#E48E00" },
+  "OpenAI/Gemini": { Icon: RiOpenaiFill, color: "#ffffff" },
+  Stripe: { Icon: SiStripe, color: "#8C83FF" },
+  MediaPipe: { Icon: SiMediapipe, color: "#0097A7" },
+  ESP32: { Icon: SiEspressif, color: "#E7352C" },
+  "React Native": { Icon: SiReact, color: "#61DAFB" },
+  Expo: { Icon: SiExpo, color: "#ffffff" },
+  Arduino: { Icon: SiArduino, color: "#00979D" },
 };
 
 const fallback = { Icon: Code2, color: "#E48E00" };
