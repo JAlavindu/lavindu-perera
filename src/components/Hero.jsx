@@ -5,7 +5,8 @@ import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import Typewriter from "./Typewriter";
 import { motion, useReducedMotion } from "motion/react";
-import { metrics, profile, scrollToSection } from "@/data/portfolio";
+import { metrics, profile } from "@/data/portfolio";
+import { scrollToSection } from "@/lib/scroll";
 
 // three.js is ~500 KB, so load it in its own chunk after first paint.
 const ParticleAnimation = lazy(() => import("./ParticleAnimation"));
@@ -154,11 +155,7 @@ function Hero() {
       >
         <div
           className="w-6 h-10 border-2 border-white/50 rounded-full flex items-start justify-center p-2 cursor-pointer hover:border-white/80 transition-colors"
-          onClick={() =>
-            document
-              .getElementById("about")
-              ?.scrollIntoView({ behavior: "smooth" })
-          }
+          onClick={() => scrollToSection("about")}
         >
           <div className="w-1 h-2 bg-white/50 rounded-full" />
         </div>

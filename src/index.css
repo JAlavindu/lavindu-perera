@@ -255,6 +255,11 @@
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
+/* The command palette's search field is always focused and has its own
+   underline, so the global ring would just cover it. */
+[cmdk-input]:focus-visible {
+  outline: none;
+}
 
 /* Better text selection */
 ::selection {
@@ -422,6 +427,12 @@
   }
 }
 
+/* Lenis drives smooth scrolling when it's running; native smooth scrolling
+   would fight it. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
 /* Skip link: hidden until focused with the keyboard */
 .skip-link {
   position: fixed;
@@ -438,4 +449,23 @@
 }
 .skip-link:focus-visible {
   transform: translateY(0);
+}
+/* Experience timeline (desktop, motion allowed). The data-exp-animated flag
+   is set by Experience.jsx only while the GSAP timeline is running, so the
+   static layout keeps every card fully visible. */
+[data-exp-animated] [data-exp-group] {
+  opacity: 0.4;
+}
+[data-exp-animated] [data-exp-group].is-active {
+  opacity: 1;
+  border-color: color-mix(in oklab, var(--primary) 55%, transparent);
+}
+[data-exp-step].is-active {
+  color: var(--primary);
+  font-weight: 600;
+}
+[data-exp-step].is-active [data-exp-dot] {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 25%, transparent);
 }

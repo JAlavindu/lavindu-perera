@@ -387,9 +387,6 @@ export const navLinks = [
   { id: "contact", label: "Contact" },
 ];
 
-export const scrollToSection = (id) =>
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-
 // Headline numbers shown under the hero. `suffix` is rendered after the
 // animated number (e.g. "300" + "+").
 export const projectFilters = ["All", "Full-Stack", "AI", "IoT"];

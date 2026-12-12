@@ -15,8 +15,8 @@ import { MagicCard } from "@/components/ui/magic-card";
 import { cn } from "@/lib/utils";
 import SectionHeader from "./SectionHeader";
 import TechLogo from "./TechLogo";
-import ProjectDetail from "./ProjectDetail";
 import { projectFilters, projects } from "@/data/portfolio";
+import { loadProjectDetail, useOpenProject } from "@/lib/projectDrawer";
 
 const MAX_LOGOS = 5;
 
@@ -117,7 +117,12 @@ function FeaturedCard({ project, onOpen }) {
           </div>
 
           <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-            <Button onClick={() => onOpen(project)} className="group/cta">
+            <Button
+              onClick={() => onOpen(project)}
+              onPointerEnter={loadProjectDetail}
+              onFocus={loadProjectDetail}
+              className="group/cta"
+            >
               Read case study
               <ArrowRight
                 className="ml-1.5 h-4 w-4 transition-transform group-hover/cta:translate-x-0.5"
@@ -144,7 +149,13 @@ function CompactCard({ project, onOpen }) {
           {project.description}
         </p>
         <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-          <Button variant="outline" size="sm" onClick={() => onOpen(project)}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => onOpen(project)}
+            onPointerEnter={loadProjectDetail}
+            onFocus={loadProjectDetail}
+          >
             Details
           </Button>
           <RepoButton project={project} />
@@ -159,8 +170,7 @@ function Projects() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const [filter, setFilter] = useState("All");
-  const [selected, setSelected] = useState(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const openProject = useOpenProject();
 
   const visible = useMemo(
     () =>
@@ -169,11 +179,6 @@ function Projects() {
   );
   const featured = visible.filter((p) => p.featured);
   const more = visible.filter((p) => !p.featured);
-
-  const openProject = (project) => {
-    setSelected(project);
-    setDrawerOpen(true);
-  };
 
   return (
     <section
@@ -276,12 +281,6 @@ function Projects() {
           )}
         </motion.div>
       </div>
-
-      <ProjectDetail
-        project={selected}
-        open={drawerOpen}
-        onOpenChange={setDrawerOpen}
-      />
     </section>
   );
 }

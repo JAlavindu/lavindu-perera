@@ -23,9 +23,9 @@ import {
   highlightedTech,
   leadership,
   profile,
-  scrollToSection,
   skills,
 } from "@/data/portfolio";
+import { scrollToSection } from "@/lib/scroll";
 
 // One bento tile: card styling plus a staggered fade-in.
 function Tile({ isInView, delay = 0, className, children }) {

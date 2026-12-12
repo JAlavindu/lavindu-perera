@@ -364,7 +364,10 @@ function ContactMe() {
                 Contact Me
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
+            <DialogContent
+              data-lenis-prevent
+              className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto"
+            >
               <DialogHeader className="space-y-3">
                 <DialogTitle className="text-2xl font-bold text-foreground">
                   Send Me a Message

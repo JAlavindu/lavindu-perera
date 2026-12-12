@@ -9,29 +9,35 @@ import Leadership from "./components/Leadership";
 import Education from "./components/Education";
 import ContactMe from "./components/ContactMe";
 import BackToTop from "./components/BackToTop";
+import SmoothScroll from "./components/SmoothScroll";
+import ProjectDrawerProvider from "./components/ProjectDrawerProvider";
 
 function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="overflow-x-hidden w-full">
-        <a href="#main-content" className="skip-link">
-          Skip to content
-        </a>
-        <NavBar />
+      <SmoothScroll>
+        <ProjectDrawerProvider>
+          <div className="overflow-x-hidden w-full">
+            <a href="#main-content" className="skip-link">
+              Skip to content
+            </a>
+            <NavBar />
 
-        <Hero />
-        <main id="main-content" tabIndex={-1} className="outline-none">
-          <AboutMe />
-          <Experience />
-          <Projects />
-          <Leadership />
-          <Education />
-          <ContactMe />
-        </main>
+            <Hero />
+            <main id="main-content" tabIndex={-1} className="outline-none">
+              <AboutMe />
+              <Experience />
+              <Projects />
+              <Leadership />
+              <Education />
+              <ContactMe />
+            </main>
 
-        <BackToTop />
-        <Toaster />
-      </div>
+            <BackToTop />
+            <Toaster />
+          </div>
+        </ProjectDrawerProvider>
+      </SmoothScroll>
     </MotionConfig>
   );
 }
