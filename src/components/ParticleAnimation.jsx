@@ -34,7 +34,8 @@ function ParticleAnimation() {
     container.appendChild(renderer.domElement);
 
     // Particle system - Reduce count on mobile devices
-    const particleCount = isMobile ? 5000 : isTablet ? 10000 : 18000;
+    // Connection lines are O((n/10)^2) per frame, so keep counts modest.
+    const particleCount = isMobile ? 2500 : isTablet ? 5000 : 8000;
     const particles = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
@@ -83,6 +84,7 @@ function ParticleAnimation() {
     particles.setAttribute("size", new THREE.BufferAttribute(sizes, 1));
 
     // Particle material with glow
+    const circleTexture = createCircleTexture();
     const particleMaterial = new THREE.PointsMaterial({
       size: 3,
       vertexColors: true,
@@ -90,7 +92,7 @@ function ParticleAnimation() {
       transparent: true,
       opacity: 0.8,
       sizeAttenuation: true,
-      map: createCircleTexture(),
+      map: circleTexture,
     });
 
     const particleSystem = new THREE.Points(particles, particleMaterial);
@@ -116,8 +118,15 @@ function ParticleAnimation() {
       return texture;
     }
 
-    // Connection lines with warm orange tone
+    // Connection lines with warm orange tone. One preallocated buffer is
+    // reused every frame instead of allocating a new attribute per frame.
+    const MAX_LINE_SEGMENTS = 4000;
+    const linePositions = new Float32Array(MAX_LINE_SEGMENTS * 6);
     const lineGeometry = new THREE.BufferGeometry();
+    const linePositionAttr = new THREE.BufferAttribute(linePositions, 3);
+    linePositionAttr.setUsage(THREE.DynamicDrawUsage);
+    lineGeometry.setAttribute("position", linePositionAttr);
+    lineGeometry.setDrawRange(0, 0);
     const lineMaterial = new THREE.LineBasicMaterial({
       color: 0xffa366, // Warm orange color
       transparent: true,
@@ -153,10 +162,13 @@ function ParticleAnimation() {
     let time = 0;
     const clock = new THREE.Clock();
 
-    function animate() {
-      requestAnimationFrame(animate);
+    let frameId = null;
 
-      const delta = clock.getDelta();
+    function animate() {
+      frameId = requestAnimationFrame(animate);
+
+      // Clamp so time doesn't jump after the loop was paused.
+      const delta = Math.min(clock.getDelta(), 0.1);
       time += delta;
 
       // Smooth mouse following
@@ -166,7 +178,7 @@ function ParticleAnimation() {
         (mouseRef.current.targetY - mouseRef.current.y) * 0.05;
 
       const positions = particles.attributes.position.array;
-      const linePositions = [];
+      let segmentCount = 0;
 
       // Update particles
       for (let i = 0; i < particleCount; i++) {
@@ -199,10 +211,18 @@ function ParticleAnimation() {
       }
 
       // Create connection lines
-      for (let i = 0; i < particleCount; i += 10) {
+      for (
+        let i = 0;
+        i < particleCount && segmentCount < MAX_LINE_SEGMENTS;
+        i += 10
+      ) {
         const i3 = i * 3;
 
-        for (let j = i + 1; j < particleCount; j += 10) {
+        for (
+          let j = i + 1;
+          j < particleCount && segmentCount < MAX_LINE_SEGMENTS;
+          j += 10
+        ) {
           const j3 = j * 3;
 
           const dx = positions[i3] - positions[j3];
@@ -211,14 +231,14 @@ function ParticleAnimation() {
           const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
           if (distance < 150) {
-            linePositions.push(
-              positions[i3],
-              positions[i3 + 1],
-              positions[i3 + 2],
-              positions[j3],
-              positions[j3 + 1],
-              positions[j3 + 2]
-            );
+            const o = segmentCount * 6;
+            linePositions[o] = positions[i3];
+            linePositions[o + 1] = positions[i3 + 1];
+            linePositions[o + 2] = positions[i3 + 2];
+            linePositions[o + 3] = positions[j3];
+            linePositions[o + 4] = positions[j3 + 1];
+            linePositions[o + 5] = positions[j3 + 2];
+            segmentCount++;
           }
         }
       }
@@ -226,10 +246,8 @@ function ParticleAnimation() {
       particles.attributes.position.needsUpdate = true;
 
       // Update lines
-      lineGeometry.setAttribute(
-        "position",
-        new THREE.Float32BufferAttribute(linePositions, 3)
-      );
+      linePositionAttr.needsUpdate = true;
+      lineGeometry.setDrawRange(0, segmentCount * 2);
 
       // Gentle rotation
       particleSystem.rotation.y = time * 0.05;
@@ -238,7 +256,35 @@ function ParticleAnimation() {
       renderer.render(scene, camera);
     }
 
-    animate();
+    // Only run the loop while the hero is on screen and the tab is visible.
+    let onScreen = true;
+    const start = () => {
+      if (frameId === null && onScreen && !document.hidden) {
+        clock.getDelta(); // discard time spent paused
+        animate();
+      }
+    };
+    const stop = () => {
+      if (frameId !== null) {
+        cancelAnimationFrame(frameId);
+        frameId = null;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (onScreen) start();
+        else stop();
+      },
+      { threshold: 0 }
+    );
+    observer.observe(container);
+
+    const handleVisibility = () => (document.hidden ? stop() : start());
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    start();
 
     // Handle window resize
     const handleResize = () => {
@@ -251,16 +297,20 @@ function ParticleAnimation() {
 
     // Cleanup
     return () => {
+      stop();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("resize", handleResize);
       if (!isMobile) {
         window.removeEventListener("mousemove", handleMouseMove);
       } else {
         window.removeEventListener("touchmove", handleTouchMove);
       }
-      if (container && renderer.domElement) {
+      if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
       renderer.dispose();
+      circleTexture.dispose();
       particles.dispose();
       particleMaterial.dispose();
       lineGeometry.dispose();
@@ -270,10 +320,7 @@ function ParticleAnimation() {
 
   return (
     <>
-      {/* Black background */}
-      <div className="absolute inset-0 bg-black" />
-
-      {/* Three.js container */}
+      {/* Three.js container (the black background lives in Hero) */}
       <div
         ref={containerRef}
         className="absolute inset-0 z-5"

@@ -1,9 +1,9 @@
 import React from "react";
-import myImage from "@/assets/images/my-image3.png";
+import myImage from "@/assets/images/my-image3.webp";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import ImageParticleBorder from "./ImageParticleBorder";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 import { profile, skills } from "@/data/portfolio";
 
 function AboutMe() {

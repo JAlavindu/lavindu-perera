@@ -160,7 +160,7 @@ export const projects = [
       "Built timetable scheduling and event management in the admin portal.",
       "Built the event pages in the student-facing front end.",
     ],
-    image: projectImage("unisyncImage.png"),
+    image: projectImage("unisyncImage.webp"),
     technologies: ["React", "Spring Boot", "PostgreSQL"],
     githubUrl: null, // private repository
   },
@@ -208,7 +208,7 @@ export const projects = [
     description:
       "A digital marketplace that connects farmers directly with consumers, ensuring fair prices for farmers and affordable, fresh produce for consumers.",
     highlights: [],
-    image: projectImage("FreshPlus.png"),
+    image: projectImage("FreshPlus.webp"),
     technologies: ["React", "JavaScript", "Node.js", "MongoDB"],
     githubUrl: "https://github.com/JAlavindu/fresh-plus",
   },
@@ -232,7 +232,7 @@ export const projects = [
     description:
       "A web app for asking natural-language questions about PDF documents and getting instant answers, built on the OpenAI API and Pinecone.",
     highlights: [],
-    image: projectImage("ChatWithPDF.png"),
+    image: projectImage("ChatWithPDF.webp"),
     technologies: ["React", "OpenAI API", "Pinecone"],
     githubUrl: "https://github.com/JAlavindu/chat-with-pdf-challenge",
   },

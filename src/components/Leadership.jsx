@@ -1,5 +1,5 @@
 import React from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 import { Users, Trophy, Calendar } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import { leadership, achievements } from "@/data/portfolio";

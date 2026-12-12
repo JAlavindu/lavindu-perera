@@ -1,3 +1,4 @@
+import { MotionConfig } from "motion/react";
 import { Toaster } from "@/components/ui/sonner";
 import NavBar from "./components/NavBar";
 import Hero from "./components/Hero";
@@ -11,20 +12,27 @@ import BackToTop from "./components/BackToTop";
 
 function App() {
   return (
-    <div className="overflow-x-hidden w-full">
-      <NavBar />
+    <MotionConfig reducedMotion="user">
+      <div className="overflow-x-hidden w-full">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+        <NavBar />
 
-      <Hero />
-      <AboutMe />
-      <Experience />
-      <Projects />
-      <Leadership />
-      <Education />
-      <ContactMe />
+        <Hero />
+        <main id="main-content" tabIndex={-1} className="outline-none">
+          <AboutMe />
+          <Experience />
+          <Projects />
+          <Leadership />
+          <Education />
+          <ContactMe />
+        </main>
 
-      <BackToTop />
-      <Toaster />
-    </div>
+        <BackToTop />
+        <Toaster />
+      </div>
+    </MotionConfig>
   );
 }
 

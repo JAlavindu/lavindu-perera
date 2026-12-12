@@ -1,5 +1,5 @@
 import React from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 import { Briefcase, MapPin, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import SectionHeader from "./SectionHeader";

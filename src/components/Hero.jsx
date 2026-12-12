@@ -1,15 +1,49 @@
-import React from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import Typewriter from "./Typewriter";
-import ParticleAnimation from "./ParticleAnimation";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { profile } from "@/data/portfolio";
 
+// three.js is ~500 KB, so load it in its own chunk after first paint.
+const ParticleAnimation = lazy(() => import("./ParticleAnimation"));
+
+function useDeferredParticles() {
+  const prefersReducedMotion = useReducedMotion();
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(() => setReady(true), {
+        timeout: 1500,
+      });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(() => setReady(true), 300);
+    return () => clearTimeout(id);
+  }, [prefersReducedMotion]);
+
+  return ready && !prefersReducedMotion;
+}
+
 function Hero() {
+  const showParticles = useDeferredParticles();
+
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-black touch-pan-y">
-      {/* Particle Animation Background */}
-      <ParticleAnimation />
+      {/* Static background: shown immediately and to reduced-motion users */}
+      <div className="absolute inset-0 bg-black" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(255,140,60,0.14),transparent_60%)]"
+      />
+
+      {/* Particle animation, loaded lazily */}
+      {showParticles && (
+        <Suspense fallback={null}>
+          <ParticleAnimation />
+        </Suspense>
+      )}
 
       {/* Content */}
       <div className="relative z-20 container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">

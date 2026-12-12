@@ -1,7 +1,9 @@
 import React, { useEffect, useRef } from "react";
+import { useReducedMotion } from "motion/react";
 
 function ImageParticleBorder() {
   const canvasRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -115,6 +117,7 @@ function ImageParticleBorder() {
     const particles = Array.from({ length: 60 }, () => new Particle());
 
     // Animation loop
+    let frameId = null;
     function animate() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -143,18 +146,36 @@ function ImageParticleBorder() {
         }
       }
 
-      requestAnimationFrame(animate);
+      frameId = requestAnimationFrame(animate);
     }
 
-    animate();
+    const start = () => {
+      if (frameId === null) animate();
+    };
+    const stop = () => {
+      if (frameId !== null) {
+        cancelAnimationFrame(frameId);
+        frameId = null;
+      }
+    };
+
+    // Only animate while the photo is on screen.
+    const observer = new IntersectionObserver(([entry]) =>
+      entry.isIntersecting ? start() : stop()
+    );
+    observer.observe(canvas);
 
     // Handle resize
     window.addEventListener("resize", resizeCanvas);
 
     return () => {
+      stop();
+      observer.disconnect();
       window.removeEventListener("resize", resizeCanvas);
     };
-  }, []);
+  }, [prefersReducedMotion]);
+
+  if (prefersReducedMotion) return null;
 
   return (
     <canvas
