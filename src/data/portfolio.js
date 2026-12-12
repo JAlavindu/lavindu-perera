@@ -1,0 +1,321 @@
+// Single source of truth for portfolio content. Keep in sync with the CV
+// (public/Lavindu Perera resume.pdf).
+
+// Project images are resolved by filename so a missing screenshot falls back
+// to a placeholder instead of breaking the build.
+const projectImageFiles = import.meta.glob(
+  "../assets/projectImages/*.{png,jpg,jpeg,webp}",
+  { eager: true, import: "default" }
+);
+
+const projectImage = (fileName) =>
+  projectImageFiles[`../assets/projectImages/${fileName}`] ?? null;
+
+export const profile = {
+  name: "Lavindu Perera",
+  title: "Software Engineer · Full-Stack",
+  stack: "Java, Spring Boot, Angular, React",
+  location: "Colombo, Sri Lanka",
+  email: "lavi156perera@gmail.com",
+  phone: "+94 71 901 2156",
+  github: "https://github.com/JAlavindu",
+  linkedin: "https://www.linkedin.com/in/lavindu-perera/",
+  resumeUrl: "/Lavindu Perera resume.pdf",
+  summary: [
+    "A curious and consistent learner with the courage to turn science into solutions. Grounded in physics and driven by technology, I'm a full-stack software engineer who believes innovation should serve a purpose beyond itself: the betterment of humanity.",
+    "I approach problems with an analytical mind and an entrepreneurial spirit. Whether leading a team, organizing a community event, or building something new, I bring initiative, resilience, and a genuine drive to create technology that matters.",
+  ],
+};
+
+export const skills = [
+  {
+    group: "Languages",
+    items: ["Java", "TypeScript", "JavaScript", "Python", "SQL", "C"],
+  },
+  {
+    group: "Frontend",
+    items: ["Angular", "React", "Next.js", "Redux", "Tailwind CSS", "HTML/CSS"],
+  },
+  {
+    group: "Backend",
+    items: [
+      "Spring Boot",
+      "Spring Security",
+      "REST APIs",
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "Microservices",
+      "JasperReports",
+    ],
+  },
+  {
+    group: "Databases",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Supabase"],
+  },
+  {
+    group: "DevOps & Cloud",
+    items: [
+      "Docker",
+      "Kubernetes",
+      "Jenkins",
+      "GitHub Actions",
+      "Bitbucket Pipelines",
+      "Terraform",
+      "Ansible",
+      "AWS",
+      "GCP",
+      "Linux",
+    ],
+  },
+  {
+    group: "AI/ML",
+    items: ["PyTorch", "TensorFlow", "OpenAI API", "Gemini API", "Pinecone"],
+  },
+  {
+    group: "Testing & Tools",
+    items: ["Selenium", "Vitest", "Postman", "Sentry", "Agile/Scrum"],
+  },
+];
+
+export const experience = [
+  {
+    role: "Software Engineering Intern (Full-Stack)",
+    company: "Epic Lanka (Pvt) Ltd",
+    location: "Colombo",
+    period: "Dec 2025 – Present",
+    groups: [
+      {
+        name: "Sri Lanka Tea Board: Tea Value Chain System",
+        points: [
+          "Built 22 admin reports with JasperReports (iReport) covering tea lands, production, subsidies, exports, brokers, dealers and warehouses, each with PDF and Excel export and a paginated Angular view.",
+          "Wrote the MySQL queries behind these reports, joining data across the system's admin and self-service databases.",
+          "Fixed bugs in the registration and renewal flows for brokers, warehouses, factories, packers and exporters, across the Angular front ends and Spring Boot microservices (service-to-service calls via RestTemplate).",
+        ],
+      },
+      {
+        name: "Epic Green ERP",
+        points: [
+          "Built OAuth 2.0 and JWT login and product price history for Epic's in-house ERP (a Spring Boot and Angular monolith).",
+          "Wrote MySQL queries to present business data in Angular data tables.",
+        ],
+      },
+      {
+        name: "ERMS: Resource Management",
+        points: [
+          "Added product teams and effort, working-hours and BA reports to Epic's internal resource management system.",
+        ],
+      },
+      {
+        name: "Releases",
+        points: [
+          "Prepared QA and UAT releases, running builds and deployments through Jenkins and Bitbucket Pipelines.",
+        ],
+      },
+    ],
+    technologies: [
+      "Java",
+      "Spring Boot",
+      "Angular",
+      "MySQL",
+      "JasperReports",
+      "OAuth 2.0 / JWT",
+      "Jenkins",
+      "Bitbucket Pipelines",
+    ],
+  },
+];
+
+export const projects = [
+  {
+    id: "supplypulse",
+    title: "SupplyPulse",
+    team: true,
+    category: "SaaS · AI",
+    description:
+      "A SaaS that scores supplier risk from 0 to 100, with trends, recommendations, and email and Slack alerts.",
+    highlights: [
+      "Built the AI pipeline that searches the web, extracts risk signals with an LLM and produces a score, trend and recommendations.",
+      "Moved scans to a Postgres job queue with SKIP LOCKED claims, retries with backoff and tier-based scheduling.",
+      "Built most of the Next.js front end; added GitHub Actions CI, Vitest, Sentry and LLM cost tracking.",
+    ],
+    image: projectImage("supplyPulse.png"),
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "OpenAI/Gemini",
+      "Stripe",
+    ],
+    githubUrl: "https://github.com/NexalyzeCC/SupplyPulse",
+  },
+  {
+    id: "unisync",
+    title: "UniSync",
+    team: true,
+    category: "Web App",
+    description:
+      "A university platform that brings task tracking, announcements, event planning and file sharing into one dashboard for students and staff.",
+    highlights: [
+      "Built timetable scheduling and event management in the admin portal.",
+      "Built the event pages in the student-facing front end.",
+    ],
+    image: projectImage("unisyncImage.png"),
+    technologies: ["React", "Spring Boot", "PostgreSQL"],
+    githubUrl: null, // private repository
+  },
+  {
+    id: "job-orchestrator",
+    title: "Autonomous AI Job Orchestrator",
+    team: false,
+    category: "AI · Distributed",
+    description:
+      "A distributed job scheduler where a Deep Q-Network picks the next job by priority, deadline and system load, instead of a FIFO queue.",
+    highlights: [
+      "Separated the FastAPI scheduler from Redis-backed workers so the cluster scales horizontally with Docker Compose.",
+      "Added DAG dependencies, timeouts that kill stuck jobs, and a Streamlit dashboard.",
+    ],
+    image: projectImage("jobOrchestrator.png"),
+    technologies: ["Python", "FastAPI", "PyTorch", "Redis", "Docker"],
+    githubUrl: "https://github.com/JAlavindu/autonomous-AI-job-orechestrator",
+  },
+  {
+    id: "sign-language",
+    title: "Sign Language to Text & Speech",
+    team: false,
+    category: "AI · IoT",
+    description:
+      "A web app that reads ASL signs from the webcam in real time with a MobileNetV2 model, builds sentences and speaks them aloud.",
+    highlights: [
+      "Combined camera recognition with an ESP32 glove (flex sensors and IMU) for a second input source.",
+    ],
+    image: projectImage("signLanguage.png"),
+    technologies: [
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "PyTorch",
+      "MediaPipe",
+      "ESP32",
+    ],
+    githubUrl: "https://github.com/JAlavindu/sign-language-to-text-speech",
+  },
+  {
+    id: "freshplus",
+    title: "FreshPlus",
+    team: false,
+    category: "Web App",
+    description:
+      "A digital marketplace that connects farmers directly with consumers, ensuring fair prices for farmers and affordable, fresh produce for consumers.",
+    highlights: [],
+    image: projectImage("FreshPlus.png"),
+    technologies: ["React", "JavaScript", "Node.js", "MongoDB"],
+    githubUrl: "https://github.com/JAlavindu/fresh-plus",
+  },
+  {
+    id: "smart-gas",
+    title: "Smart Gas Shutoff System",
+    team: false,
+    category: "IoT",
+    description:
+      "An IoT safety system that detects gas leaks with an ESP32 and MQ-2 sensor, shuts off the supply via a solenoid valve, and sends push notifications to a React Native app.",
+    highlights: [],
+    image: projectImage("SmartGassShutOffSystem.jpeg"),
+    technologies: ["React Native", "Firebase", "Expo", "Arduino"],
+    githubUrl: "https://github.com/JAlavindu/SmartGasShutOffSystem",
+  },
+  {
+    id: "chat-with-pdf",
+    title: "ChatWithPDF",
+    team: false,
+    category: "Web App · AI",
+    description:
+      "A web app for asking natural-language questions about PDF documents and getting instant answers, built on the OpenAI API and Pinecone.",
+    highlights: [],
+    image: projectImage("ChatWithPDF.png"),
+    technologies: ["React", "OpenAI API", "Pinecone"],
+    githubUrl: "https://github.com/JAlavindu/chat-with-pdf-challenge",
+  },
+];
+
+export const leadership = [
+  {
+    role: "Chairperson",
+    org: "IEEE Computer Society, University of Sri Jayewardenepura",
+    period: "2024 – Present",
+    points: [
+      "Founded BeautyOfCloud 1.0, the first student-led cloud hackathon at USJ, with 150+ teams.",
+      "Launched AlgoAce, an algorithms workshop series with 150+ participants.",
+    ],
+  },
+  {
+    role: "Project Chair, J'puraXtreme 1.0",
+    org: "IEEE Student Branch, USJ",
+    period: "May 2023 – Sep 2024",
+    points: [
+      "Led USJ's first inter-university hackathon, drawing 300+ teams to the opening round.",
+    ],
+  },
+  {
+    role: "Assistant Secretary",
+    org: "IEEE Student Branch, USJ",
+    period: "2023 – 2024",
+    points: [
+      "Coordinated branch events and kept records and reports for the committee.",
+    ],
+  },
+];
+
+export const achievements = [
+  {
+    title: "Outstanding Volunteer",
+    detail: "IEEE Region 10 (Asia-Pacific)",
+  },
+  { title: "2nd Place", detail: "IdeaForge, University of Kelaniya" },
+  {
+    title: "Top 10",
+    detail: "IEEE INSL Colombo District (IEEE Young Professionals)",
+  },
+  { title: "Top 10 Team", detail: "Agcelarator, Sri Lanka Agripreneurs Forum" },
+];
+
+export const education = {
+  degree: "BSc (Hons) in Applied Sciences, Physics specialisation",
+  institution: "University of Sri Jayewardenepura, Sri Lanka",
+  period: "Expected Oct 2027",
+  note: "Three years of combined study in Mathematics, Physics and ICT.",
+  modules: [
+    "Data Structures and Algorithms",
+    "Object-Oriented Programming",
+    "Database Systems and Administration",
+    "Software Engineering I and II",
+    "Software Architecture and Design",
+    "Software Quality Assurance",
+    "Operating Systems",
+    "Computer Networks and System Administration",
+    "Mobile Application Development",
+    "Introduction to Artificial Intelligence",
+    "Data Mining and Data Warehousing",
+  ],
+};
+
+export const certifications = [
+  { name: "Meta Front-End Developer", issuer: "Coursera" },
+  {
+    name: "React: The Complete Guide, incl. Next.js and Redux",
+    issuer: "Udemy",
+  },
+  { name: "The Complete Web Development Bootcamp", issuer: "Udemy" },
+];
+
+export const navLinks = [
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "leadership", label: "Leadership" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
+];
+
+export const scrollToSection = (id) =>
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });

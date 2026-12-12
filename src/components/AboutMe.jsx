@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import ImageParticleBorder from "./ImageParticleBorder";
 import { motion, useInView } from "framer-motion";
+import { profile, skills } from "@/data/portfolio";
 
 function AboutMe() {
   const ref = React.useRef(null);
@@ -108,14 +109,16 @@ function AboutMe() {
               className="space-y-3 sm:space-y-4"
             >
               <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold text-foreground">
-                Hello! I'm <span className="text-primary">Lavindu Perera</span>
+                Hello! I'm <span className="text-primary">{profile.name}</span>
               </h3>
-              <p className="text-sm sm:text-base lg:text-lg text-muted-foreground leading-relaxed">
-                A passionate Software Engineer with a knack for creating
-                engaging and user-friendly digital experiences. With a
-                background in IT, I specialize in building web apps, automation,
-                and Arduino projects.
-              </p>
+              {profile.summary.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="text-sm sm:text-base lg:text-lg text-muted-foreground leading-relaxed"
+                >
+                  {paragraph}
+                </p>
+              ))}
             </motion.div>
 
             {/* Skills/Technologies */}
@@ -128,26 +131,23 @@ function AboutMe() {
               <h4 className="text-lg sm:text-xl font-semibold text-foreground">
                 Technologies I Work With
               </h4>
-              <div className="flex flex-wrap gap-2 sm:gap-3">
-                {[
-                  "React",
-                  "Tailwind CSS",
-                  "JavaScript",
-                  "HTML/CSS",
-                  "SpringBoot",
-                  "PostgreSQL",
-                  "Node.js",
-                  "Python",
-                  "Arduino",
-                  "Docker",
-                  "Selenium",
-                ].map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3 sm:px-4 py-1.5 sm:py-2 bg-card text-card-foreground rounded-lg border border-border hover:border-primary hover:scale-105 transition-all duration-200 text-xs sm:text-sm font-medium cursor-default"
-                  >
-                    {tech}
-                  </span>
+              <div className="space-y-3">
+                {skills.map(({ group, items }) => (
+                  <div key={group}>
+                    <p className="text-xs uppercase tracking-wider text-primary font-semibold mb-1.5">
+                      {group}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                      {items.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-card text-card-foreground rounded-lg border border-border hover:border-primary hover:scale-105 transition-all duration-200 text-xs sm:text-sm font-medium cursor-default"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </motion.div>

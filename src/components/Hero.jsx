@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import Typewriter from "./Typewriter";
 import ParticleAnimation from "./ParticleAnimation";
 import { motion } from "framer-motion";
+import { profile } from "@/data/portfolio";
 
 function Hero() {
   return (
@@ -14,9 +15,26 @@ function Hero() {
       <div className="relative z-20 container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <div className="max-w-4xl mx-auto text-center space-y-8 sm:space-y-10">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
+            className="space-y-2"
+          >
+            <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-primary">
+              {profile.name}
+            </p>
+            <p className="text-sm sm:text-base md:text-lg text-white/70">
+              {profile.title}
+              <span className="block sm:inline sm:before:content-['_·_']">
+                {profile.stack}
+              </span>
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
           >
             <Typewriter text="Turning 'What if' into 'What's next'" />
           </motion.div>

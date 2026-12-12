@@ -18,58 +18,8 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import unisyncImage from "@/assets/projectImages/unisyncImage.png";
-import freshPlusImage from "@/assets/projectImages/FreshPlus.png";
-import smartGasShutoffSystemImage from "@/assets/projectImages/SmartGassShutOffSystem.jpeg";
-import ChatWithPDF from "@/assets/projectImages/ChatWithPDF.png";
-
-// Sample project data - replace with your actual projects
-const projects = [
-  {
-    id: 1,
-    title: "UniSync",
-    description:
-      "A collaborative platform designed to help university students manage academic tasks, events, and group projects seamlessly. It integrates task tracking, announcements, and file sharing into one unified dashboard, making student collaboration and productivity effortless.",
-    image: unisyncImage,
-    technologies: ["React", "SpringBoot", "PostgreSQL"],
-    liveUrl: "#",
-    githubUrl: "https://github.com/UniSyncUSJ/UniSync-web",
-    category: "Web App",
-  },
-  {
-    id: 2,
-    title: "FreshPlus",
-    description:
-      "A digital marketplace that directly connects farmers with consumers, eliminating middlemen to ensure fair prices for farmers and affordable, fresh produce for consumers. It aims to empower local agriculture and create a more transparent, efficient food supply chain.",
-    image: freshPlusImage,
-    technologies: ["React", "JavaScript", "Node.js", "MongoDB"],
-    liveUrl: "#",
-    githubUrl: "https://github.com/JAlavindu/fresh-plus",
-    category: "Web App",
-  },
-  {
-    id: 3,
-    title: "SmartGasShutoffSystem",
-    description:
-      "An IoT safety system that automatically detects gas leaks and shuts off the gas supply to prevent explosions. Built with ESP32 and MQ-2 sensor, it monitors gas levels in real-time and triggers a solenoid valve when dangerous concentrations are detected. The system sends instant push notifications via a React Native mobile app using Firebase, and includes multi-level alerts with buzzer and LED indicators for comprehensive home safety.",
-    image: smartGasShutoffSystemImage,
-    technologies: ["React-Native", "Firebase", "Expo", "Arduino"],
-    liveUrl: "#",
-    githubUrl: "https://github.com/JAlavindu/SmartGasShutOffSystem",
-    category: "IOT",
-  },
-  {
-    id: 4,
-    title: "ChatWithPDF",
-    description:
-      "A web application that allows users to interact with PDF documents using natural language. Built with React and OpenAI's GPT-3, it enables users to ask questions about the content of their PDFs and receive instant, accurate responses.",
-    image: ChatWithPDF,
-    technologies: ["React", "OpenAI API", "pinecone"],
-    liveUrl: "#",
-    githubUrl: "https://github.com/JAlavindu/chat-with-pdf-challenge",
-    category: "Web App",
-  },
-];
+import { Lock, FolderGit2 } from "lucide-react";
+import { projects } from "@/data/portfolio";
 
 function Projects() {
   const ref = React.useRef(null);
@@ -79,7 +29,7 @@ function Projects() {
     <section
       id="projects"
       ref={ref}
-      className="min-h-screen bg-background py-12 sm:py-20 px-4 sm:px-6 lg:px-8"
+      className="bg-background py-12 sm:py-20 px-4 sm:px-6 lg:px-8 scroll-mt-16"
     >
       <div className="container mx-auto max-w-7xl">
         {/* Section Header */}
@@ -123,29 +73,59 @@ function Projects() {
                     <Card className="h-full flex flex-col overflow-hidden group hover:shadow-2xl transition-all duration-300 active:scale-95 sm:hover:scale-[1.02] border-2 hover:border-primary/50">
                       {/* Project Image */}
                       <div className="relative h-44 sm:h-48 overflow-hidden bg-muted">
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                        />
+                        {project.image ? (
+                          <img
+                            src={project.image}
+                            alt={project.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-linear-to-br from-primary/30 via-accent to-background transition-transform duration-500 group-hover:scale-110">
+                            <FolderGit2 className="w-10 h-10 text-primary" />
+                            <span className="text-sm font-semibold text-foreground/90 px-4 text-center">
+                              {project.title}
+                            </span>
+                          </div>
+                        )}
 
                         {/* Category Badge */}
                         <Badge className="absolute top-2 sm:top-3 right-2 sm:right-3 bg-primary/90 backdrop-blur-sm text-xs">
                           {project.category}
                         </Badge>
+                        {project.team && (
+                          <Badge
+                            variant="secondary"
+                            className="absolute top-2 sm:top-3 left-2 sm:left-3 backdrop-blur-sm text-xs"
+                          >
+                            Team project
+                          </Badge>
+                        )}
                       </div>
 
                       {/* Card Content */}
                       <CardHeader className="pb-2 sm:pb-3 px-4 sm:px-6 pt-4 sm:pt-6">
-                        <CardTitle className="text-lg sm:text-xl font-bold line-clamp-1 group-hover:text-primary transition-colors">
+                        <CardTitle className="text-lg sm:text-xl font-bold line-clamp-2 group-hover:text-primary transition-colors">
                           {project.title}
                         </CardTitle>
-                        <CardDescription className="text-xs sm:text-sm line-clamp-3 sm:line-clamp-none">
+                        <CardDescription className="text-xs sm:text-sm line-clamp-4">
                           {project.description}
                         </CardDescription>
                       </CardHeader>
 
-                      <CardContent className="grow px-4 sm:px-6">
+                      <CardContent className="grow px-4 sm:px-6 space-y-4">
+                        {project.highlights.length > 0 && (
+                          <ul className="space-y-1.5">
+                            {project.highlights.map((point) => (
+                              <li
+                                key={point}
+                                className="relative pl-4 text-xs text-muted-foreground leading-relaxed before:content-[''] before:absolute before:left-0 before:top-1.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-primary/70"
+                              >
+                                {point}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                         <div className="flex flex-wrap gap-1.5 sm:gap-2">
                           {project.technologies.map((tech, index) => (
                             <Badge
@@ -160,11 +140,16 @@ function Projects() {
                       </CardContent>
 
                       <CardFooter className="pt-0 px-4 sm:px-6 pb-4 sm:pb-6">
+                        {project.githubUrl ? (
                         <Button
                           variant="ghost"
                           className="w-full h-10 sm:h-9 group-hover:bg-accent transition-colors text-sm"
                           onClick={() =>
-                            window.open(project.githubUrl, "_blank")
+                            window.open(
+                              project.githubUrl,
+                              "_blank",
+                              "noopener,noreferrer"
+                            )
                           }
                         >
                           <svg
@@ -177,6 +162,16 @@ function Projects() {
                           </svg>
                           View on GitHub
                         </Button>
+                        ) : (
+                          <Button
+                            variant="ghost"
+                            disabled
+                            className="w-full h-10 sm:h-9 text-sm"
+                          >
+                            <Lock className="h-4 w-4 mr-2" />
+                            Private repository
+                          </Button>
+                        )}
                       </CardFooter>
                     </Card>
                   </div>

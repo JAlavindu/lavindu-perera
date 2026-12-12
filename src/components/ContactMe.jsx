@@ -88,7 +88,7 @@ function ContactMe() {
     <section
       id="contact"
       ref={ref}
-      className="min-h-screen bg-background py-12 sm:py-20 px-4 sm:px-6 lg:px-8"
+      className="min-h-screen bg-background py-12 sm:py-20 px-4 sm:px-6 lg:px-8 scroll-mt-16"
     >
       <div className="container mx-auto max-w-6xl">
         {/* Section Header */}
@@ -244,7 +244,7 @@ function ContactMe() {
                 Location
               </h3>
               <p className="text-muted-foreground text-xs sm:text-sm">
-                Hokandara, Sri Lanka
+                Colombo, Sri Lanka
               </p>
             </div>
           </div>
